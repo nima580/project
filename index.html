@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>نوبت‌یار | سامانه هوشمند نوبت‌دهی</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Tahoma, sans-serif;
+            background: #f5f8fc;
+            color: #263445;
+        }
+
+        header {
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.05);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #087e8b;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #34495e;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #087e8b;
+        }
+
+        .welcome {
+            color: #087e8b;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hero {
+            padding: 85px 20px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, #087e8b, #1769aa);
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 2;
+            margin-bottom: 30px;
+        }
+
+        .btn, button {
+            display: inline-block;
+            background: #087e8b;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 10px;
+            text-decoration: none;
+            cursor: pointer;
+            font-family: Tahoma;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .btn:hover, button:hover {
+            background: #065e68;
+            transform: translateY(-2px);
+        }
+
+        .hero .btn {
+            background: white;
+            color: #087e8b;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 27px;
+            color: #1769aa;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #7b8794;
+            margin-bottom: 35px;
+            line-height: 2;
+        }
+
+        .doctor-list {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .doctor {
+            width: 270px;
+            background: white;
+            padding: 30px 22px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.06);
+            transition: .3s;
+        }
+
+        .doctor:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 30px rgba(8,126,139,.14);
+        }
+
+        .doctor-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: #e4f6f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+        }
+
+        .doctor h3 {
+            color: #1769aa;
+            margin-bottom: 12px;
+        }
+
+        .doctor p {
+            color: #7b8794;
+            margin-bottom: 22px;
+        }
+
+        .booking-section {
+            background: #edf5f8;
+        }
+
+        .box {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(0,0,0,.06);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #dce4ec;
+            border-radius: 10px;
+            font-family: Tahoma;
+            font-size: 14px;
+            outline: none;
+            background: #fbfdff;
+        }
+
+        input:focus, select:focus {
+            border-color: #087e8b;
+        }
+
+        .box button {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .message {
+            background: #e1f5e8;
+            color: #207044;
+            padding: 13px;
+            margin: 12px 0;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .appointment-list {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .appointment {
+            background: white;
+            width: 320px;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: right;
+            box-shadow: 0 4px 20px rgba(0,0,0,.06);
+        }
+
+        .appointment p {
+            line-height: 1.8;
+            color: #536273;
+        }
+
+        .delete {
+            background: #dc4c4c;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .delete:hover {
+            background: #b82f2f;
+        }
+
+        footer {
+            background: #173c59;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            line-height: 2;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            section {
+                padding: 45px 5%;
+            }
+
+            .box {
+                padding: 22px;
+            }
+
+            .doctor {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✚ نوبت‌یار</div>
+
+    <nav>
+        <a href="/">خانه</a>
+        <a href="#doctors">پزشکان</a>
+        <a href="#booking">رزرو نوبت</a>
+        <a href="#appointments">نوبت‌های من</a>
+        <a href="#contact">تماس با ما</a>
+
+        {% if session.get('user_id') %}
+            <span class="welcome">
+                سلام {{ session.get('fullname') }}
+            </span>
+            <a href="/logout">خروج از حساب</a>
+        {% else %}
+            <a href="/login">ورود</a>
+            <a href="/register">ثبت‌نام</a>
+        {% endif %}
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>سلامتی شما، اولویت ماست 💙</h1>
+    <p>
+        بدون انتظار و اتلاف وقت، پزشک مورد نظر خود را انتخاب کنید
+        و به صورت آنلاین نوبت بگیرید.
+    </p>
+    <a href="#doctors" class="btn">مشاهده پزشکان</a>
+</section>
+
+<section id="doctors">
+    <h2 class="section-title">پزشکان متخصص ما</h2>
+    <p class="section-description">
+        با انتخاب پزشک مورد نظر، نوبت خود را رزرو کنید.
+    </p>
+
+    <div class="doctor-list">
+
+        <div class="doctor">
+            <div class="doctor-icon">🫀</div>
+            <h3>دکتر احمدی</h3>
+            <p>متخصص قلب و عروق</p>
+            <a class="btn" href="/?doctor=دکتر احمدی#booking">
+                رزرو نوبت
+            </a>
+        </div>
+
+        <div class="doctor">
+            <div class="doctor-icon">🩺</div>
+            <h3>دکتر محمدی</h3>
+            <p>متخصص پوست و مو</p>
+            <a class="btn" href="/?doctor=دکتر محمدی#booking">
+                رزرو نوبت
+            </a>
+        </div>
+
+        <div class="doctor">
+            <div class="doctor-icon">⚕️</div>
+            <h3>دکتر رضایی</h3>
+            <p>متخصص داخلی</p>
+            <a class="btn" href="/?doctor=دکتر رضایی#booking">
+                رزرو نوبت
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section id="booking" class="booking-section">
+    <div class="box">
+
+        <h2 class="section-title">رزرو نوبت آنلاین</h2>
+        <p class="section-description">
+            اطلاعات خود را وارد کنید.
+        </p>
+
+        {% for message in get_flashed_messages() %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+
+        <form method="POST">
+
+            <input type="tel"
+                   name="phone"
+                   placeholder="شماره موبایل"
+                   required>
+
+            <select name="doctor" required>
+                <option value="">انتخاب پزشک</option>
+
+                {% for doctor in doctors %}
+                    <option value="{{ doctor }}"
+                        {% if doctor == selected_doctor %}selected{% endif %}>
+                        {{ doctor }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <input type="date"
+                   name="appointment_date"
+                   min="{{ today }}"
+                   required>
+
+            <input type="time"
+                   name="appointment_time"
+                   required>
+
+            <button type="submit">ثبت نوبت من</button>
+
+        </form>
+
+    </div>
+</section>
+
+<section id="appointments">
+    <h2 class="section-title">نوبت‌های من</h2>
+    <p class="section-description">
+        نوبت‌های رزرو شده خود را مشاهده کنید.
+    </p>
+
+    <div class="appointment-list">
+
+        {% for item in appointments %}
+
+            <div class="appointment">
+                <p>👤 نام: {{ item.fullname }}</p>
+                <p>📱 موبایل: {{ item.phone }}</p>
+                <p>🩺 پزشک: {{ item.doctor }}</p>
+                <p>📅 تاریخ: {{ item.appointment_date }}</p>
+                <p>🕒 ساعت: {{ item.appointment_time }}</p>
+
+                <form method="POST"
+                      action="/delete/{{ item.id }}"
+                      onsubmit="return confirm('از حذف نوبت مطمئن هستید؟')">
+
+                    <button class="delete" type="submit">
+                        حذف نوبت
+                    </button>
+
+                </form>
+            </div>
+
+        {% else %}
+            <p>هنوز نوبتی ثبت نشده است.</p>
+        {% endfor %}
+
+    </div>
+</section>
+
+<footer id="contact">
+    <h3>✚ نوبت‌یار</h3>
+    <p>سامانه نوبت‌دهی آنلاین پزشکان</p>
+    <p>ارتباط با ما: info@example.com</p>
+    <p>تمام حقوق برای نوبت‌یار محفوظ است.</p>
+</footer>
+
+</body>
+</html>

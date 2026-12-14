@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ثبت نام | نوبت‌یار</title>
+    <style>
+        body {
+            font-family: Tahoma;
+            background: #eef2f7;
+            text-align: center;
+            padding: 50px 15px;
+        }
+        .box {
+            background: white;
+            max-width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #ccc;
+        }
+        input {
+            width: 90%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: Tahoma;
+        }
+        button {
+            background: #1769aa;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: Tahoma;
+        }
+        .message {
+            background: #e1f5e8;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>ثبت نام در نوبت‌یار</h2>
+
+    {% for message in get_flashed_messages() %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+
+    <form method="POST">
+        <input type="text" name="fullname"
+               placeholder="نام و نام خانوادگی" required>
+
+        <input type="tel" name="phone"
+               placeholder="شماره موبایل" required>
+
+        <input type="password" name="password"
+               placeholder="رمز عبور (حداقل ۶ کاراکتر)" required>
+
+        <button type="submit">ثبت نام</button>
+    </form>
+
+    <p>قبلاً ثبت نام کرده‌اید؟</p>
+    <a href="/login">ورود به حساب</a>
+</div>
+
+</body>
+</html>
